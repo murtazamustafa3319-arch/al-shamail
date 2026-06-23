@@ -1,0 +1,11 @@
+{
+  "name": "alshamail",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev:api": "pnpm --filter @workspace/api-server run dev",
+    "dev:web": "pnpm --filter @workspace/al-shamail run dev",
+    "build": "pnpm -r --if-present run build",
+    "db:push": "pnpm --filter @workspace/db run push"
+  }
+}

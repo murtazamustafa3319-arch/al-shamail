@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: alshamail-api
+    runtime: node
+    buildCommand: npm install -g pnpm && pnpm install && pnpm run build
+    startCommand: node dist/index.cjs
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CORS_ORIGIN
+        value: https://alshamail-al-shamail.vercel.app
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
